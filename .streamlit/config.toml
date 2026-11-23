@@ -1,0 +1,15 @@
+# Streamlit theme + server settings. Change primaryColor here and core/charts.py BRAND together.
+[theme]
+primaryColor = "#6366F1"
+font = "sans-serif"
+baseRadius = "0.6rem"
+
+[server]
+runOnSave = true
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

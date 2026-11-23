@@ -1,0 +1,6 @@
+{"id": "row_count", "question": "How many rows does the dataset have?", "must_include_any": ["1,512", "1512"]}
+{"id": "top_state", "question": "Which state has the most students?", "must_include_any": ["Tamil Nadu"]}
+{"id": "top_salary_stream", "question": "Which stream has the highest average starting salary?", "must_include_any": ["Data Science"]}
+{"id": "missing_cols", "question": "Which columns have missing values?", "must_include_all": ["creativity_score", "family_income_lpa"]}
+{"id": "conflict_dropout", "question": "Is parent-student conflict associated with higher dropout? Answer yes or no first, then explain briefly.", "must_include_any": ["yes"]}
+{"id": "no_hallucination", "question": "What is the average monthly rent paid by students?", "must_include_any": ["not", "no ", "doesn't", "does not", "cannot", "isn't"]}
