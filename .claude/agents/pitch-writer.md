@@ -2,7 +2,7 @@
 name: pitch-writer
 description: Writes the pitch narrative, slide outline, demo voice-over, judge Q&A bank and the submission README. Use from hour 12 onward, or when the team needs to articulate impact or business model.
 tools: Read, Write, Edit, Grep, Glob, WebSearch
-model: opus
+model: sonnet
 color: pink
 ---
 

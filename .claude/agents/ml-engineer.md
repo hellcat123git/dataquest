@@ -2,7 +2,7 @@
 name: ml-engineer
 description: Designs scoring logic, predictive models, recommendation/ranking engines and LLM evals, with honest metrics and explanations. Use for any modelling, scoring formula, or "is this model good enough" question.
 tools: Read, Write, Edit, Bash, Grep, Glob
-model: opus
+model: sonnet
 color: orange
 ---
 

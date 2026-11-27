@@ -2,7 +2,7 @@
 name: data-scout
 description: Finds and evaluates public datasets and APIs for the problem (Kaggle, data.gov.in, World Bank, MoSPI, HF). Use proactively at kickoff or whenever the team needs more or better data.
 tools: WebSearch, WebFetch, Read, Grep, Glob, Bash
-model: sonnet
+model: haiku
 color: cyan
 ---
 
