@@ -16,7 +16,13 @@ from sklearn.dummy import DummyClassifier, DummyRegressor
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
-from sklearn.metrics import accuracy_score, f1_score, mean_absolute_error, r2_score
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    f1_score,
+    mean_absolute_error,
+    r2_score,
+)
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
@@ -39,7 +45,10 @@ class ModelResult:
     @property
     def headline(self) -> str:
         if self.task == "classification":
-            return f"Accuracy {self.metrics['accuracy']:.0%} vs {self.baseline['accuracy']:.0%} baseline"
+            return (
+                f"Balanced accuracy {self.metrics['balanced_accuracy']:.0%} vs "
+                f"{self.baseline['balanced_accuracy']:.0%} baseline"
+            )
         return f"R² {self.metrics['r2']:.2f} · MAE {self.metrics['mae']:,.2f} (baseline MAE {self.baseline['mae']:,.2f})"
 
 
@@ -104,7 +113,7 @@ def train(
         ]
     )
     est = (
-        HistGradientBoostingClassifier(random_state=seed)
+        HistGradientBoostingClassifier(random_state=seed, class_weight="balanced")
         if task == "classification"
         else HistGradientBoostingRegressor(random_state=seed)
     )
@@ -122,13 +131,17 @@ def train(
         base = dummy.predict(X_te)
         metrics = {
             "accuracy": accuracy_score(y_te, pred),
+            "balanced_accuracy": balanced_accuracy_score(y_te, pred),
             "f1_macro": f1_score(y_te, pred, average="macro"),
         }
         baseline = {
             "accuracy": accuracy_score(y_te, base),
+            "balanced_accuracy": balanced_accuracy_score(y_te, base),
             "f1_macro": f1_score(y_te, base, average="macro"),
         }
-        scoring = "accuracy"
+        # Balanced accuracy is honest on imbalanced targets (plain accuracy rewards
+        # always predicting the majority class).
+        scoring = "balanced_accuracy"
     else:
         dummy = DummyRegressor().fit(X_tr, y_tr)
         base = dummy.predict(X_te)

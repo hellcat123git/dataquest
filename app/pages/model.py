@@ -40,11 +40,11 @@ if result.task == "classification":
     ui.kpis(
         [
             (
-                "Accuracy",
-                f"{m['accuracy']:.1%}",
-                f"{m['accuracy'] - result.baseline['accuracy']:+.1%} vs baseline",
+                "Balanced accuracy",
+                f"{m['balanced_accuracy']:.1%}",
+                f"{m['balanced_accuracy'] - result.baseline['balanced_accuracy']:+.1%} vs baseline",
             ),
-            ("F1 (macro)", f"{m['f1_macro']:.2f}"),
+            ("Plain accuracy", f"{m['accuracy']:.1%}"),
             ("Train rows", f"{result.n_train:,}"),
             ("Test rows", f"{result.n_test:,}"),
         ]
