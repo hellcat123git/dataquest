@@ -1,7 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "defaultMode": "acceptEdits",
     "allow": [
       "Bash(uv run *)",
       "Bash(uv sync*)",
@@ -41,7 +40,11 @@
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(rm -rf /*)",
-      "Bash(rm -rf ~*)"
+      "Bash(rm -rf ~*)",
+      "Edit(./data/raw/**)",
+      "Write(./data/raw/**)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)"
     ]
   },
   "hooks": {
@@ -68,6 +71,35 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --quiet --no-project python \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --quiet --no-project python \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop_checks.py\"",
+            "timeout": 180,
+            "statusMessage": "Running lint + tests before finishing\u2026"
+          }
+        ]
+      }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "uv run --quiet --no-project python \"$CLAUDE_PROJECT_DIR/.claude/hooks/statusline.py\"",
+    "refreshInterval": 60
   }
 }

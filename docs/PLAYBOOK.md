@@ -18,9 +18,9 @@ sessions edit the same files.
 | Hours | Goal | Exit criterion |
 |---|---|---|
 | **H0–1** | `/kickoff`: decode the problem, pick ONE user + ONE wow moment, fill `HACKATHON.md` | Brief agreed by everyone |
-| **H1–2** | `make doctor` on every laptop; `/deploy` the template; `/lanes`; data scouting starts | Template live on a public URL |
+| **H1–2** | `make preflight` on every laptop; `/deploy` the template; `/lanes`; data scouting starts | Template live on a public URL |
 | **H2–8** | Build the thinnest end-to-end slice on real data: data → engine → page | One user journey works, even if ugly |
-| **H8** ⛳ | **Checkpoint 1:** merge lanes, `/checkpoint`, `/judge` | Scope cut decided |
+| **H8** ⛳ | **Checkpoint 1:** merge lanes, `/ship`, `/judge` | Scope cut decided |
 | **H8–14** | Depth: the engine's quality, explainability, the wow-moment visual | Wow moment demoable |
 | **H14** ⛳ | **Checkpoint 2:** merge, `/judge`, start `/pitch` | Slides outline exists |
 | **H14–18** | Sleep in shifts (≥2 awake). Awake: polish, edge cases, cache AI answers | Nothing new is half-built |
@@ -39,7 +39,7 @@ sessions edit the same files.
 7. **The demo is a product.** Script it, test it (`/demo-check`), have offline fallbacks.
 
 ## Using Claude well under time pressure
-- Start a session with a precise goal and acceptance checks (`/plan`), not "build the app".
+- Start a session with a precise goal and acceptance checks (`/spec`), not "build the app".
 - Fan out: ask Claude to run independent subagents in parallel (e.g. scout data + draft the page).
 - Use plan mode (Shift+Tab) for anything touching more than 3 files.
 - Escape early when Claude heads the wrong way; `/rewind` (Esc Esc) to undo its edits.

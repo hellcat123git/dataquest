@@ -103,7 +103,7 @@ server-side refusal fallbacks, and a response cache so the demo works offline.
 - **Not verified here:** a live Claude API call (no API key in the build environment). Run `make eval` with your key to confirm.
 
 ## 6. Recommended next steps (before the event)
-1. Every teammate: install uv, Node and Claude Code; clone; `make setup`; `make doctor`.
+1. Every teammate: install uv, Node and Claude Code; clone; `make setup`; `make preflight`.
 2. Create Kaggle, data.gov.in and Streamlit Community Cloud accounts; get an Anthropic API key with credit.
 3. Do a dry run: pick an old problem statement (e.g. `docs/examples/prism_problem_statement.md`), run `/kickoff`, and build for 3 hours. Fix whatever slows you down.
 4. Run `make eval` once with a key to confirm the live AI path.

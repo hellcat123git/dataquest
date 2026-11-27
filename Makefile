@@ -1,9 +1,10 @@
 # HackathonOS task runner. Every target works on macOS, Linux and Windows (Git Bash / WSL).
-.PHONY: setup run test fmt lint eval doctor sample reqs clean
+.PHONY: setup run test fmt lint eval preflight claims strip-sample sample reqs clean
 
 setup:            ## Install deps + create .env
 	uv sync
 	@test -f .env || cp .env.example .env
+	git config core.hooksPath .githooks
 	@echo "✓ Ready. Add your ANTHROPIC_API_KEY to .env, then: make run"
 
 run:              ## Start the app on http://localhost:8501
@@ -23,8 +24,15 @@ lint:             ## Lint without changing files (CI)
 eval:             ## Score the LLM feature against evals/cases.jsonl (uses API credits)
 	uv run python evals/run.py
 
-doctor:           ## Check this machine is hackathon-ready
-	@bash scripts/doctor.sh
+preflight:           ## Check this machine is hackathon-ready
+	@bash scripts/preflight.sh
+
+claims:           ## Re-verify every number we show judges (evals/claims.json)
+	uv run python evals/claims.py
+
+strip-sample:     ## Remove the synthetic sample data once real data is in data/raw
+	git rm -q --ignore-unmatch data/sample/retail_orders.csv
+	@echo "✓ sample data removed: update evals/claims.json and evals/cases.jsonl for your data"
 
 sample:           ## Regenerate the synthetic demo dataset
 	uv run python scripts/make_sample_data.py

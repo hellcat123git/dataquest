@@ -1,10 +1,10 @@
 ---
-name: checkpoint
+name: ship
 description: Safe save point. Runs lint and tests, commits, pushes the current branch, refreshes requirements.txt and updates STATUS.md. Use after every working milestone and at hours 8/14/18/22.
 argument-hint: [milestone message]
 ---
 
-# Checkpoint
+# Ship (save point)
 
 Milestone: $ARGUMENTS
 

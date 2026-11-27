@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Team-wide guard (works for Claude, Cursor and humans). Enabled by `make setup`.
+# 1) Block commits that contain API keys. 2) On main, require green tests.
+set -e
+if git diff --cached -U0 -- . ':!.githooks' | grep -E '^\+' | grep -qE 'sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|"private_key"'; then
+  echo "✗ pre-commit: staged changes contain what looks like a secret. Remove it (use .env)." >&2
+  exit 1
+fi
+if git diff --cached --name-only | grep -qE '(^|/)\.env$|secrets\.toml$|kaggle\.json$'; then
+  echo "✗ pre-commit: refusing to commit a secrets file." >&2
+  exit 1
+fi
+if [ "$(git branch --show-current)" = "main" ] && git diff --cached --name-only | grep -qE '\.py$|^data/sample/|^evals/'; then
+  echo "• pre-commit: on main, running tests…"
+  uv run --quiet pytest -x -q || { echo "✗ pre-commit: tests failing; not committing to main (use --no-verify only in an emergency)." >&2; exit 1; }
+fi

@@ -24,6 +24,6 @@ Current state:
 3. For each lane print the commands to create it:
    `git worktree add ../<repo>-<lane> -b lane/<lane>` then `cd ../<repo>-<lane> && uv sync && claude`
    and a ready-to-paste first prompt for that Claude session listing its tasks, its owned files,
-   and "run `make test` and `/checkpoint` when each task is done".
+   and "run `make test` and `/ship` when each task is done".
 4. Update `STATUS.md` → In progress with lane, owner (ask), task and branch.
 5. Remind: merge lanes into `main` at every checkpoint (hours 8, 14, 18) with `make test` green.

@@ -146,3 +146,15 @@ def test_llm_structured_live_and_cached(monkeypatch, tmp_path):
     assert llm.structured("sys", "q", Out).answer == "42"
     with pytest.raises(llm.LLMUnavailable):
         llm.structured("sys", "different question", Out)
+
+
+def test_claims_audit_passes():
+    """Every number in evals/claims.json must still be reproducible from the data."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals"))
+    import claims
+
+    failed = [r for r in claims.check() if not r["ok"]]
+    assert not failed, failed

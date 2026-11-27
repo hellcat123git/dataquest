@@ -1,11 +1,11 @@
 # Status / handoff
 
-> Updated by `/handoff` and `/checkpoint`. Read this first when you pick up work.
+> Updated by `/handoff` and `/ship`. Read this first when you pick up work.
 
 **Phase:** Pre-event (template ready) · **Last updated:** _never_ · **Demo-ready?** sample data only
 
 ## Done
-- Template app runs on synthetic data (`data/sample/student_careers.csv`), all tests green.
+- Template app runs on synthetic data (`data/sample/retail_orders.csv`), all tests green.
 
 ## In progress
 | Who / lane | Task | Branch |

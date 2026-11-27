@@ -1,10 +1,10 @@
 ---
-name: plan
+name: spec
 description: Writes a lightweight one-page spec (goal, acceptance checks, files, steps) for a feature before building it, then builds it until checks pass. Use for any feature bigger than ~30 minutes.
 argument-hint: <feature description>
 ---
 
-# Plan, then build
+# Spec, then build
 
 Feature: $ARGUMENTS
 

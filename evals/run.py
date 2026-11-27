@@ -40,7 +40,7 @@ def passes(answer: str, case: dict) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default=str(config.SAMPLE_DIR / "student_careers.csv"))
+    ap.add_argument("--dataset", default=str(config.SAMPLE_DIR / "retail_orders.csv"))
     ap.add_argument("--cases", default=str(ROOT / "evals" / "cases.jsonl"))
     args = ap.parse_args()
 

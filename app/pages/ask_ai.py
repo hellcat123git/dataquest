@@ -1,5 +1,7 @@
 """Claude-powered insights: one-click structured insight cards + chat with your data."""
 
+from typing import Literal
+
 import streamlit as st
 from pydantic import BaseModel, Field
 
@@ -26,6 +28,9 @@ class Insight(BaseModel):
         description="One or two sentences citing specific numbers from the profile"
     )
     action: str = Field(description="A concrete recommendation for the target user")
+    basis: Literal["computed from profile", "inferred"] = Field(
+        description="'computed from profile' only if the numbers appear in the profile; otherwise 'inferred'"
+    )
 
 
 class Insights(BaseModel):
@@ -35,7 +40,7 @@ class Insights(BaseModel):
 # ── Insight cards ─────────────────────────────────────────────────────────
 domain = st.text_input(
     "What is this data about, and who is the user?",
-    placeholder="e.g. career outcomes of Indian engineering graduates, for students and parents",
+    placeholder="e.g. online retail orders, for a category manager deciding where to cut returns",
 )
 if st.button("✨ Generate 3 insights", type="primary"):
     prompt = f"Dataset: {label}\nContext from the team: {domain or 'not given'}\n\n{context}"
@@ -51,6 +56,11 @@ if res := st.session_state.get("insights"):
             st.markdown(f"**{ins.title}**")
             st.write(ins.finding)
             st.caption(f"➡️ {ins.action}")
+            st.caption(
+                "✅ computed from data"
+                if ins.basis == "computed from profile"
+                else "⚠️ inferred, verify before quoting"
+            )
 
 # ── Chat ──────────────────────────────────────────────────────────────────
 st.divider()

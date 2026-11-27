@@ -12,7 +12,7 @@ your idea, not on setup.
 |---|---|
 | 🧠 **A brain for Claude** | `CLAUDE.md` + `HACKATHON.md` (problem, rubric, scope, demo script) + `STATUS.md` (handoff), loaded into every session |
 | 🤖 **7 specialist subagents** | `data-scout` · `data-wrangler` · `app-builder` · `ml-engineer` · `judge` · `demo-tester` · `pitch-writer` |
-| ⌨️ **13 slash commands** | One per phase: `/kickoff` → `/lanes` → `/plan` → `/checkpoint` → `/judge` → `/demo-check` → `/pitch` → `/submit` |
+| ⌨️ **13 slash commands** | One per phase: `/kickoff` → `/lanes` → `/spec` → `/ship` → `/judge` → `/demo-check` → `/pitch` → `/submit` |
 | 🛡️ **Guard rails** | Hooks block secrets and raw-data edits, auto-format Python; safe permission defaults |
 | 📊 **A working app, day 0** | Streamlit app that works on *any* CSV/Excel/Parquet: data health, exploration, one-click ML with explanations and what-if, Claude-powered insights and chat |
 | 🎤 **Demo-safe AI** | Every Claude answer is cached; `DEMO_MODE=1` replays them offline when the Wi-Fi dies |
@@ -27,7 +27,7 @@ Prerequisites: [uv](https://docs.astral.sh/uv/getting-started/installation/), gi
 git clone https://github.com/hellcat123git/dataquest.git && cd dataquest
 make setup          # installs deps (uv) and creates .env, so add your ANTHROPIC_API_KEY
 make run            # http://localhost:8501 with the sample dataset loaded
-claude              # then type /doctor
+claude              # then type /preflight
 ```
 
 No `make` (e.g. plain Windows)? Use `uv sync` and `uv run streamlit run app/streamlit_app.py`.
@@ -37,10 +37,10 @@ No `make` (e.g. plain Windows)? Use `uv sync` and `uv run streamlit run app/stre
 | When | Command | What happens |
 |---|---|---|
 | H0 | `/kickoff <paste problem>` | Decodes the problem, proposes 3 angles, fills `HACKATHON.md`, scouts data, plans tasks |
-| H1 | `/doctor`, `/deploy` | Every laptop verified; template live on Streamlit Cloud |
+| H1 | `/preflight`, `/deploy` | Every laptop verified; template live on Streamlit Cloud |
 | H1 | `/lanes 3` | Splits work into parallel git worktrees with no shared files, one Claude per teammate |
-| H2–18 | `/plan <feature>`, `/add-page`, `/find-data` | Spec, then build, then verify loops |
-| Milestones | `/checkpoint` | Lint, test, commit, push, update `STATUS.md` |
+| H2–18 | `/spec <feature>`, `/add-page`, `/find-data` | Spec, then build, then verify loops |
+| Milestones | `/ship` | Lint, test, commit, push, update `STATUS.md` |
 | H8, H14, H20 | `/judge` | Harsh rubric-based critique with ranked fixes |
 | H18+ | `/demo-check` | Clicks through your demo script in a real browser, online and offline |
 | H20+ | `/pitch`, `/submit` | Slides, voice-over, Q&A bank, judges' README, final checklist |
@@ -62,7 +62,7 @@ evals/   LLM ground-truth eval       tests/   smoke + unit      docs/   playbook
 
 ## Commands
 
-`make run` · `make test` · `make fmt` · `make lint` · `make eval` · `make doctor` · `make reqs` · `make sample`
+`make run` · `make test` · `make fmt` · `make lint` · `make eval` · `make preflight` · `make reqs` · `make sample`
 
 ## Configuration
 

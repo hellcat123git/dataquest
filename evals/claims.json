@@ -1,0 +1,26 @@
+[
+  {
+    "id": "orders_total",
+    "claim": "The dataset covers 2,015 orders",
+    "dataset": "data/sample/retail_orders.csv",
+    "expr": "len(df)",
+    "expected": 2015,
+    "tolerance": 0
+  },
+  {
+    "id": "return_rate",
+    "claim": "17.6% of orders are returned",
+    "dataset": "data/sample/retail_orders.csv",
+    "expr": "(df['returned'] == 'Yes').mean() * 100",
+    "expected": 17.6,
+    "tolerance": 0.1
+  },
+  {
+    "id": "express_vs_standard_returns",
+    "claim": "Express delivery has a lower return rate than standard (14.0% vs 18.8%)",
+    "dataset": "data/sample/retail_orders.csv",
+    "expr": "df.groupby('delivery')['returned'].apply(lambda s: (s == 'Yes').mean() * 100).round(1).to_dict()",
+    "expected": {"Express": 14.0, "Standard": 18.8},
+    "tolerance": 0.1
+  }
+]

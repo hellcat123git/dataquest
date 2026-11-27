@@ -16,4 +16,4 @@ Go through `docs/SUBMISSION.md` item by item. For each, verify it yourself where
 - Deployed URL loads (Playwright screenshot).
 - `HACKATHON.md` placeholders are gone; template-only text is removed from the app.
 
-List remaining ❌ items with time estimates, fix what the user approves, then `/checkpoint final submission`.
+List remaining ❌ items with time estimates, fix what the user approves, then `/ship final submission`.

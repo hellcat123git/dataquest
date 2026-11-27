@@ -29,3 +29,6 @@ CLAUDE.local.md
 Thumbs.db
 .idea/
 .vscode/
+
+# Claude Code hook state
+.claude/.state/

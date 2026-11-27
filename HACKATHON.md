@@ -5,7 +5,7 @@
 
 ## Event
 - **Name / dates:** _TBD_
-- **Deadline (local time):** _TBD_ · **Demo length:** _TBD_ min · **Submission:** _GitHub link / Devpost / form_
+- **Deadline:** `DEADLINE=TBD` (ISO, e.g. `DEADLINE=2026-12-06T09:00+05:30`, set at kickoff) · **Demo length:** _TBD_ min · **Submission:** _GitHub link / Devpost / form_
 
 ## Problem statement (verbatim, or a link to `docs/problem_statement.md`)
 _TBD_
