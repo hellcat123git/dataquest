@@ -34,7 +34,10 @@ Work fast (target: 30 minutes of wall-clock), in this order:
    `DEADLINE=YYYY-MM-DDTHH:MM+05:30` (ISO 8601 with UTC offset; the status line and session
    hook parse it). Fill MVP scope (≤5 items), stretch, not-building, and a 90-second demo script
    written backwards from the pitch.
-6. **Data.** Launch the `data-scout` subagent in parallel with step 5.
+6. **Data and tools.** Launch the `data-scout` subagent in parallel with step 5. Then pick 0–3
+   MCP servers from `docs/MCP_CATALOG.md` that fit this problem (selection guide). Print the exact
+   `claude mcp add` commands and the auth each needs, and note them in `HACKATHON.md` → Data. If the
+   problem needs a product-style website, suggest `/web-app`.
 7. **Make it ours.** Set `PROJECT_NAME`/`TAGLINE` in `app/core/config.py`, rewrite the hero cards
    in `app/pages/home.py`, change `BRAND`/`PALETTE` in `app/core/charts.py` and `primaryColor`
    in `.streamlit/config.toml` (avoid the generic "AI purple" look). Once real data lands, run

@@ -24,6 +24,7 @@ ok "branch: $(git branch --show-current)"
 if uv run pytest >/tmp/hackos_preflight_tests.log 2>&1; then ok "tests pass ($(grep -oE "[0-9]+ passed" /tmp/hackos_preflight_tests.log))"
 else bad "tests failing: see /tmp/hackos_preflight_tests.log"; fi
 
+if command -v claude >/dev/null && claude plugin list 2>/dev/null | grep -q "frontend-design"; then ok "claude plugins installed"; else warn "plugins not installed: run make plugins"; fi
 [ -f requirements.txt ] && ok "requirements.txt present (Streamlit Cloud)" || warn "run 'make reqs' before deploying"
 echo
 [ $fail -eq 0 ] && echo "READY ✅" || echo "NOT READY ❌"

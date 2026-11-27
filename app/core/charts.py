@@ -10,9 +10,10 @@ import plotly.express as px
 import plotly.graph_objects as go
 import plotly.io as pio
 
-BRAND = "#6366F1"
-# Colour-blind-friendly categorical palette (ordered for maximum contrast between neighbours).
-PALETTE = ["#6366F1", "#F59E0B", "#10B981", "#EF4444", "#06B6D4", "#A855F7", "#84CC16", "#EC4899"]
+BRAND = "#0E7C7B"
+# Categorical palette, ordered for contrast between neighbours. Keep in sync with
+# chartCategoricalColors in .streamlit/config.toml. Rebrand both at /kickoff (see .claude/rules/design.md).
+PALETTE = ["#0E7C7B", "#F2A541", "#3D5A80", "#E4572E", "#6A994E", "#8E6C8A", "#2BA3C9", "#B5651D"]
 SEQUENTIAL = "Viridis"
 DIVERGING = "RdBu_r"
 

@@ -14,4 +14,6 @@ Run `make preflight` and show the output. For every ✗ line, explain the fix in
 - tests failing → run `make test` and diagnose the first failure
 - no git remote / not on a branch → explain how to set it up
 
+- plugins not installed (Claude can't see `superpowers`/`frontend-design` skills) → `make plugins`, then restart
+
 Finish with a one-line verdict: READY or NOT READY (list blockers).

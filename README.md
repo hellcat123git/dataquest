@@ -12,7 +12,9 @@ the 24 hours on your idea, not on setup.
 |---|---|
 | 🧠 **Shared brain** | `AGENTS.md` (rules for any AI tool) + `HACKATHON.md` (rules, problem, rubric, deadline, scope, demo script) + `STATUS.md` (handoff), loaded into every Claude session |
 | 🤖 **6 subagents** | `data-scout` · `data-wrangler` · `ml-engineer` · `judge` · `demo-tester` · `pitch-writer`, used for isolation and fresh eyes |
-| ⌨️ **13 slash commands** | One per phase: `/kickoff` → `/preflight` → `/lanes` → `/spec` → `/ship` → `/judge` → `/demo-check` → `/pitch` → `/submit` (+ `/find-data`, `/add-page`, `/deploy`, `/handoff`) |
+| ⌨️ **14 slash commands** | One per phase: `/kickoff` → `/preflight` → `/lanes` → `/spec` → `/ship` → `/judge` → `/demo-check` → `/pitch` → `/submit` (+ `/find-data`, `/add-page`, `/web-app`, `/deploy`, `/handoff`) |
+| 🧩 **Proven tools, repo-scoped** | Plugins `superpowers`, `frontend-design`, `code-simplifier`, `context7`, `session-report`, `ponytail` (`make plugins`); subagent model routing (Haiku search, Sonnet build, Opus judge, the oh-my-claudecode pattern); cloud bootstrap hook; [MCP catalog](docs/MCP_CATALOG.md) of about 40 servers by problem type |
+| 🎨 **Design system** | Distinctive theme tokens, `.claude/rules/design.md` (anti-AI-slop rules + screenshot loop), `/web-app` scaffolds Next.js + Tailwind v4 + shadcn when you need a real website |
 | 🛡️ **Enforced guard rails** | Hooks block secrets and raw-data edits, auto-format Python, run a lint + test gate before Claude finishes, and show a deadline countdown; a git pre-commit hook blocks leaked keys and red tests on `main` |
 | 🔢 **Claims audit** | Every number shown to judges lives in `evals/claims.json` with the code that recomputes it; `make claims` fails if anything drifted |
 | 📊 **A working app, day 0** | Streamlit app for *any* CSV, Excel or Parquet file: data health, exploration, one-click ML with baseline + drivers + what-if, Claude insight cards labelled computed vs inferred, and chat |
@@ -34,6 +36,7 @@ Prerequisites: [uv](https://docs.astral.sh/uv/getting-started/installation/), gi
 ```bash
 git clone https://github.com/hellcat123git/dataquest.git && cd dataquest
 make setup          # deps via uv, creates .env (add ANTHROPIC_API_KEY), enables git hooks
+make plugins        # one-time: installs the repo's Claude Code plugins (project scope)
 make run            # http://localhost:8501 with a synthetic sample dataset
 claude              # then type /preflight
 ```
@@ -62,6 +65,10 @@ No `make` (plain Windows)? Use `uv sync` and `uv run streamlit run app/streamlit
 `claude-opus-5-5`) · `LLM_EFFORT` (default `low`) · `DEMO_MODE=1` · `PROJECT_NAME` / `TAGLINE` /
 `TEAM_NAME` · `ENABLE_MODEL_PAGE` / `ENABLE_AI_PAGE`.
 
+Using **Claude Code on the web**? Point a session at the repo: `.claude/hooks/session-start.sh`
+installs uv and the Python deps automatically. See [`docs/TOOLING.md`](docs/TOOLING.md).
+
 ## Why it's built this way
 - [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md): audit of the previous version, survey of starter kits, stack decision.
+- [`docs/TOOLING.md`](docs/TOOLING.md): plugins, model routing, cloud bootstrap, optional token savers, and what we skipped.
 - [`docs/INSIGHTS_REPORT.md`](docs/INSIGHTS_REPORT.md): how winners use AI agents, what experienced Claude Code users configure, what Indian hackathons reward and forbid, competing "hackathon OS" kits, and what changed as a result.
