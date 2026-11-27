@@ -17,3 +17,6 @@
 - Hooks enforce secrets protection, immutable raw data, auto-formatting and a fast test gate on
   stop. If one blocks you, fix the cause; never work around it.
 - Data scripts run via Bash are not covered by `/rewind`: commit before running them.
+- Plugins (superpowers, ponytail, frontend-design…) are helpers. When their workflow conflicts with
+  this file or the phase commands, **this repo wins**: no mandatory brainstorming or TDD for demo UI
+  (use TDD for `app/core/` logic), and ponytail's "less code" never cuts a demo-script feature.

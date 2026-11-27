@@ -41,7 +41,8 @@ Work fast (target: 30 minutes of wall-clock), in this order:
 7. **Make it ours.** Set `PROJECT_NAME`/`TAGLINE` in `app/core/config.py`, rewrite the hero cards
    in `app/pages/home.py`, change `BRAND`/`PALETTE` in `app/core/charts.py` and `primaryColor`
    in `.streamlit/config.toml` (avoid the generic "AI purple" look). Once real data lands, run
-   `make strip-sample` and replace `evals/claims.json` and `evals/cases.jsonl`.
+   `make strip-sample`, commit a small extract (< ~20 MB) to `data/demo/` so CI, fresh clones and
+   the deployed app have data, and add claims/eval cases for it.
 8. **Plan.** Break the MVP into 4–8 tasks of at most 2h each, tagged by lane (data / ml / app / pitch),
    into `STATUS.md` → Next up, then suggest `/lanes`.
 9. Commit: `kickoff: <project name> brief and plan`.

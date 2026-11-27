@@ -39,6 +39,7 @@ def available_datasets() -> dict[str, Path]:
     found: dict[str, Path] = {}
     for folder, tag in (
         (config.CLEAN_DIR, "clean"),
+        (config.DEMO_DIR, "demo"),
         (config.RAW_DIR, "raw"),
         (config.SAMPLE_DIR, "sample"),
     ):

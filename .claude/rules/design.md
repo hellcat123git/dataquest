@@ -36,7 +36,14 @@ For websites, the `frontend-design` plugin skill holds the full guidance; these 
 - Chart titles state the takeaway ("Returns double above 20% discount"), not the axis names.
 - Raw column names never reach the UI. Map them to human labels.
 
+## Template placeholders
+The template's emoji nav icons and raw column names (e.g. `discount_pct`) are placeholders. At
+kickoff, replace emoji with plain labels (or Material icons, e.g. `icon=":material/insights:"`) and
+map columns to human labels before the demo.
+
 ## Motion & accessibility
 - One orchestrated motion moment at most; respect reduced motion. UI transitions 150–250ms.
 - Visible focus, labelled inputs, works from 360px wide with no horizontal scroll.
 - Never present fake data or features as real; label prototypes.
+- Google Fonts load from the internet. If venue Wi-Fi is down, the app falls back to system fonts.
+  Check the look offline before demo day.

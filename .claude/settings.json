@@ -100,7 +100,7 @@
             "type": "command",
             "command": "uv run --quiet --no-project python \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop_checks.py\"",
             "timeout": 180,
-            "statusMessage": "Running lint + tests before finishing…"
+            "statusMessage": "Running lint + tests before finishing\u2026"
           }
         ]
       }
@@ -126,5 +126,8 @@
         "repo": "DietrichGebert/ponytail"
       }
     }
+  },
+  "env": {
+    "PONYTAIL_DEFAULT_MODE": "lite"
   }
 }

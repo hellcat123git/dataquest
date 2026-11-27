@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Deploy
 
+0. Streamlit Cloud only sees committed files: make sure a dataset is in `data/demo/` (data/raw and
+   data/clean are gitignored), or the deployed app shows the empty state.
 1. `make reqs` (exports `requirements.txt` from `uv.lock`; Streamlit Cloud does not read uv.lock).
 2. `make test`. Commit and push `main`.
 3. Walk the user through Streamlit Community Cloud (share.streamlit.io):

@@ -36,9 +36,12 @@ new-event:        ## Fresh event repo with clean history: make new-event NAME=te
 claims:           ## Re-verify every number we show judges (evals/claims.json)
 	uv run python evals/claims.py
 
-strip-sample:     ## Remove the synthetic sample data once real data is in data/raw
+strip-sample:     ## Remove the synthetic sample data + its claims/evals once real data is in place
 	git rm -q --ignore-unmatch data/sample/retail_orders.csv
-	@echo "✓ sample data removed: update evals/claims.json and evals/cases.jsonl for your data"
+	@echo '[]' > evals/claims.json
+	@: > evals/cases.jsonl
+	@echo "✓ sample removed. Put a small extract of your real data in data/demo/ (committed) so CI and"
+	@echo "  the deployed app have data, then add claims/eval cases for it."
 
 sample:           ## Regenerate the synthetic demo dataset
 	uv run python scripts/make_sample_data.py

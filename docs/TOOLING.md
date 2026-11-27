@@ -31,6 +31,18 @@ third-party plugins (e.g. ponytail) once at claude.ai → Customize → Plugins.
 | `session-report` (Anthropic) | HTML report of where your tokens went (expensive prompts, cache efficiency) | On demand |
 | `ponytail` | "Laziest senior dev" mode: writes less code. `/ponytail lite\|full\|ultra\|off`, `/ponytail-review`. Its own benchmark claims −45% tokens (**unverified**) | Prompt-only |
 
+**Measured cost** (`claude plugin details`, Nov 2026). Always-on tokens added to every session:
+
+| Plugin | Always-on | Hooks | Notes |
+|---|---|---|---|
+| superpowers | ~848 | SessionStart (injects its "using-superpowers" guide) | 15 skills on demand. CLAUDE.md says our phase commands win any conflict |
+| ponytail | ~641 | SessionStart, SubagentStart, UserPromptSubmit | Defaults to `full` mode; **we set `PONYTAIL_DEFAULT_MODE=lite`** in settings `env` so it never cuts demo features |
+| frontend-design | ~80 | none | |
+| session-report | ~72 | none | |
+| code-simplifier | ~66 | none | agent |
+| context7 | ~0 | none | MCP schemas load lazily |
+| **Total** | **~1.7k** | | Under 1% of a 200k window. Disable superpowers and ponytail if you want it near zero |
+
 To opt out locally, set a plugin to `false` in `.claude/settings.local.json` (gitignored).
 `claude plugin details <name>` shows each plugin's always-on token cost.
 

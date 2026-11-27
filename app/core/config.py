@@ -38,6 +38,9 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CLEAN_DIR = DATA_DIR / "clean"
 SAMPLE_DIR = DATA_DIR / "sample"
+# Committed demo extract (< ~20 MB) of your real data, so CI, fresh clones and Streamlit
+# Cloud have data even though data/raw and data/clean are gitignored.
+DEMO_DIR = DATA_DIR / "demo"
 CACHE_DIR = DATA_DIR / "cache"  # cached LLM responses for offline demo
 
 # ── LLM ───────────────────────────────────────────────────────────────────

@@ -78,4 +78,5 @@ sessions edit the same files.
 - [ ] Deployed URL opened 30 min before judging (wakes the app)
 - [ ] Local `make run` open in another tab as fallback
 - [ ] Phone hotspot ready; laptop charged; display adapter (HDMI/USB-C) tested
+- [ ] App checked with Wi-Fi off (fonts fall back, cached AI answers replay)
 - [ ] Browser zoom at 125%, notifications off, bookmarks bar hidden

@@ -40,10 +40,14 @@ def passes(answer: str, case: dict) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default=str(config.SAMPLE_DIR / "retail_orders.csv"))
+    found = data.available_datasets()
+    ap.add_argument("--dataset", default=str(next(iter(found.values()))) if found else None)
     ap.add_argument("--cases", default=str(ROOT / "evals" / "cases.jsonl"))
     args = ap.parse_args()
 
+    if not args.dataset:
+        print("Skipping eval: no dataset found (add one to data/demo/ or data/clean/).")
+        return 0
     if not llm.available():
         print("Skipping eval: set ANTHROPIC_API_KEY (and unset DEMO_MODE) to run it.")
         return 0
@@ -51,6 +55,9 @@ def main() -> int:
     df = data.prepare(data.read_any(args.dataset))
     context = data.llm_context(df)
     cases = [json.loads(line) for line in Path(args.cases).read_text().splitlines() if line.strip()]
+    if not cases:
+        print("No eval cases yet: add questions with expected answers to evals/cases.jsonl.")
+        return 0
 
     rows, t0 = [], time.time()
     for case in cases:

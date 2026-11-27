@@ -3,12 +3,20 @@
 This is the single most valuable test in a hackathon. Run it before every push: `make test`.
 """
 
+import sys
 from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parents[1] / "app"
+sys.path.insert(0, str(APP))
+from core import data  # noqa: E402
+
+needs_data = pytest.mark.skipif(
+    not data.available_datasets(),
+    reason="no dataset committed (add a small extract to data/demo/)",
+)
 PAGES = sorted(p.name for p in (APP / "pages").glob("*.py"))
 
 
@@ -27,11 +35,13 @@ def test_page_renders(page):
     assert not at.exception, [e.value for e in at.exception]
 
 
+@needs_data
 def test_dataset_loaded_by_default():
     at = _run_page("home.py")
     assert "df" in at.session_state
 
 
+@needs_data
 def test_model_trains_from_ui():
     at = _run_page("model.py")
     train = next(b for b in at.button if "Train" in b.label)
@@ -40,6 +50,7 @@ def test_model_trains_from_ui():
     assert "model" in at.session_state
 
 
+@needs_data
 def test_quick_clean_persists():
     at = _run_page("home.py")
     clean = next(b for b in at.button if "Quick clean" in b.label)
