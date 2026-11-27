@@ -34,6 +34,13 @@ make setup        # installs uv deps, creates .env (add ANTHROPIC_API_KEY)
 make run          # http://localhost:8501
 ```
 
+## AI & tools disclosure
+Built during the event by the team with Claude Code (<model>) as a coding assistant. We started
+from the public, generic [HackathonOS](https://github.com/hellcat123git/dataquest) starter
+template (tooling, no problem-specific code); the first commit after the start imports it.
+The team designed <the idea, the scoring method, the UX>; Claude wrote most of the code under review.
+Every number in this README is reproducible with `make claims`.
+
 ## Team
 | Name | Role |
 |---|---|

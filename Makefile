@@ -1,5 +1,5 @@
 # HackathonOS task runner. Every target works on macOS, Linux and Windows (Git Bash / WSL).
-.PHONY: setup run test fmt lint eval preflight claims strip-sample sample reqs clean
+.PHONY: new-event setup run test fmt lint eval preflight claims strip-sample sample reqs clean
 
 setup:            ## Install deps + create .env
 	uv sync
@@ -26,6 +26,9 @@ eval:             ## Score the LLM feature against evals/cases.jsonl (uses API c
 
 preflight:           ## Check this machine is hackathon-ready
 	@bash scripts/preflight.sh
+
+new-event:        ## Fresh event repo with clean history: make new-event NAME=team-project
+	@bash scripts/new_event.sh $(NAME)
 
 claims:           ## Re-verify every number we show judges (evals/claims.json)
 	uv run python evals/claims.py

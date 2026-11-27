@@ -17,6 +17,8 @@ Feature: $ARGUMENTS
    - **Risks / fallback:** what we demo if this fails
 3. Show the plan and wait for a "go" unless the user said to proceed directly.
 4. Build step by step. After each step run `make test`. Use subagents for independent steps
-   (e.g. `data-wrangler` for the table and `app-builder` for the page, in parallel).
+   (e.g. `data-wrangler` builds the table while you build the page).
+   Triage every feature as **showcase** (in the demo), **solid** (works, not demoed) or **cut**.
+   Never fake a feature: cut it or label it "prototype".
 5. Verify every acceptance check and report pass/fail for each. Don't claim done on a fail.
 6. Commit with a message referencing the slug.

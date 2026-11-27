@@ -1,5 +1,7 @@
 # HackathonOS research report
 
+> This is the v1 report. Skill renames (`/doctor`→`/preflight`, `/plan`→`/spec`, `/checkpoint`→`/ship`), the neutral retail sample data, and other v2 changes are explained in [INSIGHTS_REPORT.md](INSIGHTS_REPORT.md).
+
 _November 2026. Why this repo was rebuilt, what we learned from other hackathon kits on GitHub, and what HackathonOS v1 contains._
 
 ## 1. Verdict on the original starter kit
@@ -79,9 +81,9 @@ server-side refusal fallbacks, and a response cache so the demo works offline.
 |---|---|
 | `HACKATHON.md` brief with rubric, user, wow moment, scope and demo script, imported into every Claude session | Both Claude-native hackathon kits and the winners' write-ups put the brief and rubric first |
 | Short `CLAUDE.md` (~80 lines) plus path-scoped `.claude/rules/` (streamlit, data, llm) | Rules load only when relevant files are touched, saving context |
-| `STATUS.md` with `/handoff` and `/checkpoint` | Session and shift handoff that survives compaction (everything-claude-code's save/resume) |
-| 7 subagents: data-scout, data-wrangler, app-builder, ml-engineer, judge, demo-tester, pitch-writer | Mapped to the real hackathon roles; model tiering (opus for judgement, sonnet for building) |
-| 13 skills: `/kickoff`, `/doctor`, `/find-data`, `/plan`, `/lanes`, `/add-page`, `/checkpoint`, `/handoff`, `/judge`, `/demo-check`, `/pitch`, `/deploy`, `/submit` | One command per phase of the 24-hour timeline; `/plan` is OpenSpec-weight, `/lanes` uses worktrees with file ownership |
+| `STATUS.md` with `/handoff` and `/ship` | Session and shift handoff that survives compaction (everything-claude-code's save/resume) |
+| Subagents (v1 had 7; v2 keeps 6: data-scout, data-wrangler, ml-engineer, judge, demo-tester, pitch-writer) | Mapped to the real hackathon roles; model tiering (opus for judgement, sonnet for building) |
+| 13 skills: `/kickoff`, `/preflight`, `/find-data`, `/spec`, `/lanes`, `/add-page`, `/ship`, `/handoff`, `/judge`, `/demo-check`, `/pitch`, `/deploy`, `/submit` | One command per phase of the 24-hour timeline; `/plan` is OpenSpec-weight, `/lanes` uses worktrees with file ownership |
 | Hooks: block secrets (`.env`, `secrets.toml`, `kaggle.json`), make `data/raw` immutable, auto-ruff on every Python edit | Guard rails from the hackathon kits; data hygiene from cookiecutter-data-science |
 | Permissions: common dev commands pre-approved; push/merge/reset need confirmation; force-push denied | Fewer prompts without losing safety |
 | One MCP server (Playwright) for browser verification | Claude Code already has web search/fetch; only browser testing adds real value |
@@ -89,15 +91,15 @@ server-side refusal fallbacks, and a response cache so the demo works offline.
 | `core/llm.py` with caching, offline replay, `DEMO_MODE`, refusal fallbacks | A broken network on stage can't kill the demo |
 | `data.llm_context()`: schema + stats + group means + a random sample instead of raw rows | Grounded answers, about 3k tokens for a 1.5k-row dataset |
 | `evals/` ground-truth harness (`make eval`) | The winners' top regret was not building evals first |
-| Synthetic sample dataset (student careers, with planted signal) | Demoable before real data arrives; teaches the leakage and fairness checks |
+| Synthetic sample dataset with planted signal (v1: student careers; v2: neutral retail orders, to avoid resembling a likely problem statement) | Demoable before real data arrives; teaches the leakage and fairness checks |
 | Tests: every page renders, model trains from the UI, cleaning persists, LLM live/offline/cache paths | `make test` before every push; CI on GitHub Actions |
 | `requirements.txt` exported from uv | Streamlit Community Cloud doesn't read `uv.lock` |
 | Docs: playbook (hour-by-hour), data-sources cheat-sheet, pitch template, submission checklist, judges' README template | The non-code work that wins hackathons |
 
 ## 5. Verification performed
-- `make test`: 17 tests pass (page smoke tests, UI interactions, core units, LLM paths with a fake client).
+- `make test`: 17 tests passed in v1 (18 in v2, which adds the claims audit) (page smoke tests, UI interactions, core units, LLM paths with a fake client).
 - `make lint`: clean.
-- Ran the real Streamlit server and drove it with Playwright: all 4 pages render with no exceptions; model training from the UI works and recovers the planted drivers (affordability, parent-student conflict).
+- Ran the real Streamlit server and drove it with Playwright: all 4 pages render with no exceptions; model training from the UI works and recovers the planted drivers (v1 data: affordability, parent-student conflict; re-verified on the v2 retail data).
 - Checked the Anthropic SDK request serialization against a local stub server (beta header, `fallbacks`, structured output schema).
 - Hooks tested with simulated payloads (`.env` blocked, `.env.example` allowed, `data/raw` edits blocked, formatter applied).
 - **Not verified here:** a live Claude API call (no API key in the build environment). Run `make eval` with your key to confirm.

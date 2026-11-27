@@ -37,5 +37,5 @@ def countdown() -> str | None:
     if secs <= 0:
         return "DEADLINE PASSED"
     h, m = divmod(secs // 60, 60)
-    phase = "🧊 FEATURE FREEZE" if h < 6 else ("⛳ checkpoint soon" if h % 6 == 0 else "")
+    phase = "🧊 FEATURE FREEZE" if h < 6 else ""
     return f"T-{h}h{m:02d}m {phase}".strip()

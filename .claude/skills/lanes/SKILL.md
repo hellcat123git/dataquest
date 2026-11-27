@@ -21,9 +21,11 @@ Current state:
    - **pitch**: `docs/`, `README.md`
    Shared files (`app/streamlit_app.py`, `app/core/config.py`) belong to the app lane; others
    request changes through it.
-3. For each lane print the commands to create it:
-   `git worktree add ../<repo>-<lane> -b lane/<lane>` then `cd ../<repo>-<lane> && uv sync && claude`
-   and a ready-to-paste first prompt for that Claude session listing its tasks, its owned files,
-   and "run `make test` and `/ship` when each task is done".
+3. For each lane print the command to start it:
+   `claude -w <lane>`. This creates a git worktree under `.claude/worktrees/<lane>` on a new branch
+   and copies the gitignored files listed in `.worktreeinclude` (`.env`, raw data), so the lane has
+   keys and data. Then `uv sync` inside it. Print a ready-to-paste first prompt for that session:
+   its tasks, the files it owns, and "run `make test`, then `/ship`, when each task is done".
+   (Teammates on their own laptops: `git switch -c lane/<lane>` in their clone.)
 4. Update `STATUS.md` → In progress with lane, owner (ask), task and branch.
 5. Remind: merge lanes into `main` at every checkpoint (hours 8, 14, 18) with `make test` green.

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Demo check
 
-1. Run `make test`; stop on failure.
+1. Run `make test` and `make claims`; stop on failure. Every number the presenter says must be a verified claim.
 2. Start the app in the background (`make run`) if not running; wait for health ok.
 3. Delegate to the `demo-tester` subagent with the demo script from `HACKATHON.md`.
 4. Present its step table. For each failure propose a fix sized in minutes. Fix the critical

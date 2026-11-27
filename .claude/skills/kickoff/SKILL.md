@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Hour-0 setup. Turns the problem statement into a filled HACKATHON.md (user, wow moment, scope, rubric, demo script) and a first plan. Use at the very start of the hackathon.
+description: Hour-0 setup. Checks the event rules, then turns the problem statement into a filled HACKATHON.md (user, wow moment, scope, rubric, deadline, demo script) and a first plan. Use at the very start of the hackathon.
 argument-hint: [problem statement text or path]
 disable-model-invocation: true
 ---
@@ -10,22 +10,35 @@ disable-model-invocation: true
 Problem statement input: $ARGUMENTS
 (If empty, ask the user to paste it, or check `docs/problem_statement.md`.)
 
-Do this in order, quickly (target: 20 minutes of wall-clock):
+Work fast (target: 30 minutes of wall-clock), in this order:
 
+0. **Rules first (can disqualify us).** Ask the user for the event rules or rulebook link and
+   check three things: (a) are AI coding assistants allowed, and must they be disclosed? (b) is
+   pre-existing code or a starter template allowed? (c) must the repo be created after the start?
+   Record the answers under `## Rules` in `HACKATHON.md`. If anything is unclear, draft a
+   one-line question for the organisers ("We use a public, generic open-source starter template
+   and Claude Code; is that allowed?") and tell the user to get a written answer. If this repo
+   has pre-event commits and the rules require fresh work, stop and tell them to run
+   `make new-event` first.
 1. **Save the source.** Write the verbatim problem statement to `docs/problem_statement.md`.
-2. **Decode it.** List: the explicit deliverables, the implicit evaluation criteria, any provided
-   data, the buzzwords the organisers clearly care about (e.g. "conflict index", "financial
-   constraint solver"), and hard constraints.
-3. **Generate 3 solution angles.** For each: target user, the decision it helps them make, the
-   wow moment, data needed, and a feasibility score for 24h with our stack. Recommend one and
-   say why it scores best on the rubric. **Ask the user to pick** before continuing.
-4. **Fill `HACKATHON.md`** completely for the chosen angle: problem, rubric (ask the user for
-   the official one if not in the statement), user, one-line pitch, wow moment, data table,
-   MVP scope (≤5 items, priority order), stretch, not-building, and a 90-second demo script
-   written backwards from the pitch. Keep it under 80 lines.
-5. **Data.** Launch the `data-scout` subagent in parallel with step 4 to find datasets.
-6. **Rename the app.** Set `PROJECT_NAME`/`TAGLINE` defaults in `app/core/config.py` and rewrite
-   the three hero cards in `app/pages/home.py`.
-7. **Plan.** Break the MVP into 4–8 tasks, each ≤2h, tagged by lane (data / ml / app / pitch).
-   Put them in `STATUS.md` → Next up, then suggest running `/lanes` to assign teammates.
-8. Commit: `kickoff: <project name> brief and plan`.
+2. **Interview.** Ask the user up to 5 short questions you can't infer: judging rubric and
+   weights, demo length, deadline (local time), team skills, any provided data. Don't continue
+   until the rubric and deadline are known (estimates are fine, but mark them).
+3. **Decode it.** List the explicit deliverables, implicit evaluation criteria, buzzwords the
+   organisers care about, and hard constraints.
+4. **Generate 3 solution angles,** deliberately different, not the first obvious "LLM chatbot"
+   idea every team will have. For each: target user, decision helped, wow moment, data needed,
+   24h feasibility, and how it beats existing products (search the web for 2–3 competitors).
+   Recommend one by rubric fit. **Ask the user to pick.**
+5. **Fill `HACKATHON.md`** for the chosen angle (under 80 lines). Write the deadline exactly as
+   `DEADLINE=YYYY-MM-DDTHH:MM+05:30` (ISO 8601 with UTC offset; the status line and session
+   hook parse it). Fill MVP scope (≤5 items), stretch, not-building, and a 90-second demo script
+   written backwards from the pitch.
+6. **Data.** Launch the `data-scout` subagent in parallel with step 5.
+7. **Make it ours.** Set `PROJECT_NAME`/`TAGLINE` in `app/core/config.py`, rewrite the hero cards
+   in `app/pages/home.py`, change `BRAND`/`PALETTE` in `app/core/charts.py` and `primaryColor`
+   in `.streamlit/config.toml` (avoid the generic "AI purple" look). Once real data lands, run
+   `make strip-sample` and replace `evals/claims.json` and `evals/cases.jsonl`.
+8. **Plan.** Break the MVP into 4–8 tasks of at most 2h each, tagged by lane (data / ml / app / pitch),
+   into `STATUS.md` → Next up, then suggest `/lanes`.
+9. Commit: `kickoff: <project name> brief and plan`.

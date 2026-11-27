@@ -47,6 +47,17 @@ Add it per user, after checking the current URL on the MoSPI site:
 claude mcp add --transport http mospi https://mcp.mospi.gov.in/
 ```
 
+## Theme cheat-sheet (Indian datasets teams have used)
+| Theme | Datasets |
+|---|---|
+| Education / careers | [openpsychometrics raw data](http://openpsychometrics.org/_rawdata/) (RIASEC ~146k, Big Five ~1M responses; mostly non-Indian, so say so) · [O*NET interests](https://www.onetcenter.org/dictionary/30.2/text/interests.html) (RIASEC profile per occupation) · [NIRF](https://nirfindia.org/) rankings ([clean tables on Dataful](https://dataful.in/datasets/19320)) · AISHE reports · JoSAA opening/closing ranks (josaa.nic.in, PDFs, so budget parsing time) · PLFS published earnings tables · India Skills Report (employability %) |
+| Agriculture | [ICRISAT–TCI District Level Database](https://tci.cornell.edu/data) (571 districts, 1966–2020) · mandi prices and rainfall via data.gov.in |
+| Health | NFHS-5 state/district indicators (data.gov.in; [district dashboards](https://geographicinsights.iq.harvard.edu/india.md)) |
+| Fintech | NPCI UPI volumes (aggregate); no public fraud microdata, so use labelled synthetic or Kaggle sets |
+| Climate / cities | City AQI on [Dataful](https://dataful.in/analysts-pack) · MoSPI [Compendium of Datasets](https://mospi.gov.in/sites/default/files/publication_reports/Compendium_of_Datasets_and_Registries_in_India_2024.pdf) (master index) |
+
+_Compiled from web research in Nov 2026; check each source before relying on it._
+
 ## Evaluating a dataset in 5 minutes
 1. Does it contain the **outcome** we care about (or a proxy)?
 2. Granularity: individual > district > state > national. Coarse data limits the story.

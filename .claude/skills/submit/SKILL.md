@@ -9,6 +9,9 @@ disable-model-invocation: true
 Go through `docs/SUBMISSION.md` item by item. For each, verify it yourself where possible
 (run commands, open files, fetch URLs) and mark ✅ / ❌ with evidence. Specifically:
 
+- `make claims` passes: every number in the README, deck and demo script has a verified entry.
+- README has an **AI & tools disclosure** section (Claude Code, starter template link) if the
+  rules require it (check `HACKATHON.md` → Rules).
 - `make test` passes on a clean checkout: `git stash -u && make test && git stash pop`.
 - No secrets in git history: `git log -p | grep -iE "sk-ant-|api[_-]?key\s*=\s*['\"][A-Za-z0-9]" | head`.
 - README has: problem, solution, screenshots, demo video link, deployed link, how to run,

@@ -7,6 +7,11 @@
 - **Name / dates:** _TBD_
 - **Deadline:** `DEADLINE=TBD` (ISO, e.g. `DEADLINE=2026-12-06T09:00+05:30`, set at kickoff) · **Demo length:** _TBD_ min · **Submission:** _GitHub link / Devpost / form_
 
+## Rules (checked at kickoff, can disqualify us)
+- **AI tools allowed? Disclosure required?** _TBD_
+- **Starter templates / pre-existing code allowed? Repo must be new?** _TBD_
+- **Organiser confirmation (link/screenshot):** _TBD_
+
 ## Problem statement (verbatim, or a link to `docs/problem_statement.md`)
 _TBD_
 

@@ -3,13 +3,30 @@
 The plan the whole team follows. Times are relative to the start (H0). Adjust once the real
 schedule is known, but **keep the checkpoints and the feature freeze**.
 
+## Before the event: rules and a clean repo (read this first)
+Hackathon rules on AI and pre-built code vary, and some events disqualify teams over them:
+- Most (MLH, Devfolio, many college events) **allow AI tools** but require you to **disclose** them.
+  Some ban AI assistants outright (seen at an IIT Bhubaneswar ML hackathon) or limit them to debugging.
+- Many allow generic starter kits and libraries but **forbid code from a previous project**, and
+  check that the **first commit is after the start**. Rewriting git history doesn't fool them.
+- Some judges now run AI agents over your repo to check every claim in your README against the code.
+
+So:
+1. **Ask the organisers in writing** before the event: "We use a public, generic, open-source starter
+   template (HackathonOS) and Claude Code. Is that allowed?" Keep the reply.
+2. **Never compete from this template repo.** At the start, run `make new-event NAME=<project>`:
+   a fresh repo with one labelled "import template" commit, without the example problem statement.
+3. **Disclose** Claude Code and the template in the README (`docs/README_TEMPLATE.md` has the section).
+4. **Everyone must be able to explain the core code** without Claude. Do a 10-minute walkthrough
+   drill at H18; judges ask, and "the AI wrote it" loses points.
+
 ## Roles (4–6 people)
 | Role | Owns | Claude helpers |
 |---|---|---|
 | **Captain / PM** | scope, `HACKATHON.md`, pitch, QA, the clock | `/kickoff`, `/judge`, `pitch-writer` |
 | **Data** (1–2) | finding, cleaning, joining data; `scripts/`, `data/` | `data-scout`, `data-wrangler`, `/find-data` |
 | **ML / engine** (1) | scoring logic, models, evals; `app/core/<engine>.py` | `ml-engineer`, `make eval` |
-| **App** (1–2) | pages, charts, polish; `app/pages/` | `app-builder`, `/add-page`, `demo-tester` |
+| **App** (1–2) | pages, charts, polish; `app/pages/` | `/add-page`, `/spec`, `demo-tester` |
 
 Every person runs their own Claude Code session in their own lane (`/lanes`), so no two
 sessions edit the same files.
@@ -46,7 +63,15 @@ sessions edit the same files.
 - `/compact` or `/clear` + `/handoff` when context gets long; `STATUS.md` carries the state.
 - Ask for verification explicitly: "run the tests and screenshot the page".
 
+## What winners did (from Anthropic and other hackathon write-ups)
+- Wrote a plan or PRD with tickets **before** coding, then split the tickets across parallel sessions.
+- Gave each Claude session its own area (files or folders) to keep contexts clean and avoid merge fights.
+- Built verification in: tests, a small eval set, verifier agents checking results against real data.
+- Picked a real user's pain with a before/after number ("weeks to five hours").
+- Reserved far more time for the demo and video than they expected to need.
+
 ## Demo-day safety kit
+- [ ] `make claims` green: every number the presenter says is reproducible
 - [ ] Every AI interaction clicked once with a key, so `data/cache/` is filled and committed
 - [ ] `DEMO_MODE=1 make run` tested (cached answers only, no network)
 - [ ] Backup screen recording (2 min) on two laptops + phone

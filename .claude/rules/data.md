@@ -18,7 +18,7 @@ paths:
 - Joins: assert row counts before/after (`assert len(out) == len(left)`), since silent fan-out is the #1 data bug.
 - Models: always report a naive baseline next to the metric (`core.ml.train` does). Hold out a
   test split; never report training accuracy.
-- Leakage check: if a feature is only known *after* the outcome, drop it (e.g. `starting_salary`
-  when predicting `dropped_out`).
+- Leakage check: if a feature is only known *after* the outcome, drop it (e.g. `delivery_days`
+  is only known after shipping, so it can't be used to predict returns at checkout).
 - Fairness: if the data has gender/caste/region, check metric parity across groups and mention
   it in the pitch. Judges ask about this.
